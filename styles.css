@@ -1218,3 +1218,19 @@ footer p {
 .footer-links{display:flex;gap:18px}
 @media(max-width:1000px){.trust-grid{grid-template-columns:1fr 1fr}.contact-layout{grid-template-columns:1fr}.contact-intro{max-width:680px}}
 @media(max-width:620px){.trust-grid,.form-grid{grid-template-columns:1fr}.trust-card{min-height:240px}.form-wide{grid-column:auto}.form-submit-row{align-items:stretch;flex-direction:column}.form-submit-row button{width:100%}.footer-links{flex-wrap:wrap}}
+
+.studio-profile {display:grid;grid-template-columns: minmax(220px,32%) 1fr;align-items:center;gap:6vw;margin:36px 0;background:#101010;color:white;border-radius:var(--radius-medium);overflow:hidden}
+.studio-profile img {width:100%;height:100%;max-height:480px;object-fit:cover}
+.studio-profile div {padding:32px 5vw 32px 0}
+.studio-profile h3 {font:600 clamp(32px,4vw,74px)/1 "Space Grotesk",sans-serif;letter-spacing:-.05em;margin:20px 0}
+.studio-profile p:not(.section-kicker) {max-width:50ch;line-height:1.6;color:#ddd}
+.studio-profile strong {display:inline-block;margin-top:24px;color:var(--yellow)}
+.studio-profile:hover strong {text-decoration:underline}
+@media(max-width:680px){
+  .studio-profile {grid-template-columns:1fr;gap:0}
+  .studio-profile img {height:84vw}
+  .studio-profile div {padding:24px}
+}
+.form-grid label,.contact-layout>* {min-width:0}
+.form-grid select {max-width:100%}
+.contact-email {overflow-wrap:anywhere}
