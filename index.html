@@ -38,6 +38,19 @@
   >
 
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .desktop-nav .hq-link, .mobile-menu .hq-link {
+      display:inline-flex; justify-self:center; align-items:center;
+      padding:10px 14px; border:1px solid currentColor; border-radius:24px;
+      font:700 12px/1.25 Manrope,sans-serif; letter-spacing:.04em;
+    }
+    .desktop-nav .hq-link::after { display:none }
+    .desktop-nav .hq-link:hover { color:black; background:white }
+    .mobile-menu { overflow-y:auto; align-content:safe center; padding-block:90px 32px; gap:clamp(8px,2vh,18px); font-size:clamp(30px,min(11vw,8vh),70px) }
+    .mobile-menu .hq-link { color:var(--yellow); min-height:44px }
+    .footer-links { flex-wrap:wrap }
+    @media (min-width:921px) and (max-width:1120px) { .desktop-nav { gap:16px } .desktop-nav a {font-size:11px} }
+  </style>
 </head>
 
 <body>
@@ -69,6 +82,7 @@
       <a href="#capabilities">Capabilities</a>
       <a href="#process">Process</a>
       <a href="#contact">Contact</a>
+      <a href="https://communiti-hq.foolynft.chatgpt.site/" rel="noreferrer" class="hq-link">Team sign in ↗</a>
     </nav>
 
     <button
@@ -92,6 +106,7 @@
     <a href="#capabilities">Capabilities</a>
     <a href="#process">Process</a>
     <a href="#contact">Contact</a>
+    <a href="https://communiti-hq.foolynft.chatgpt.site/" rel="noreferrer" class="hq-link">Team sign in ↗</a>
   </div>
 
   <main id="top">
@@ -783,6 +798,7 @@
       <a href="founder/">Founder</a>
       <a href="mailto:work@thecommuniti.com">Email</a>
       <a href="https://x.com/TheCommuniti" target="_blank" rel="me noopener">X</a>
+      <a href="https://communiti-hq.foolynft.chatgpt.site/" rel="noreferrer" class="hq-link">Team sign in ↗</a>
     </div>
 
     <p>
