@@ -51,6 +51,59 @@
     .footer-links { flex-wrap:wrap }
     @media (min-width:921px) and (max-width:1120px) { .desktop-nav { gap:16px } .desktop-nav a {font-size:11px} }
   </style>
+<style>
+#estimate,#studio,.project-form{scroll-margin-top:105px}
+.planner,.covina{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding:clamp(48px,7vw,116px) var(--page-padding);border-top:1px solid var(--line)}
+.planner{background:#0c0c0d}
+.planner h2,.covina h2,.casecopy h2{font:600 clamp(40px,5.6vw,90px)/.99 'Space Grotesk',sans-serif;letter-spacing:-.065em;margin:0 0 24px}
+.planner p:not(.section-kicker),.casecopy p,.covina p:not(.section-kicker){color:#cacaca;line-height:1.65;max-width:55ch}
+.planner label,.planner legend{display:block;font-size:14px;font-weight:700;margin-top:20px}
+.planner select,.planner input[type=number]{display:block;border:1px solid #505050;border-radius:12px;width:100%;background:#19191a;color:white;font:inherit;font-size:16px;padding:15px;margin-top:8px;color-scheme:dark}
+.planner fieldset{border:none;padding:0;margin:22px 0}
+.planner fieldset label{display:inline-flex;align-items:center;gap:7px;margin:12px 12px 0 0}
+.planner [hidden],#plan-note[hidden]{display:none}
+.planner input[type=checkbox]{accent-color:var(--yellow);width:18px;height:18px;margin:0}
+.planner button[type=reset],#remove-plan,.studio-link{background:none;color:inherit;border:0;text-decoration:underline;text-underline-offset:5px;padding:10px 0;cursor:pointer;font:inherit;font-size:14px}
+.receipt{border-radius:26px;padding:clamp(22px,4vw,58px);background:linear-gradient(140deg,#24272e,#131416);border:1px solid #3b3b40}
+.receipt>span,.casecopy b,.case-open{font:800 11px Manrope,sans-serif;letter-spacing:.11em;text-transform:uppercase}
+.receipt strong{display:block;font:600 clamp(34px,5.5vw,86px)/1.2 'Space Grotesk',sans-serif;letter-spacing:-.07em;overflow-wrap:anywhere;margin:22px 0}
+.allocation{height:11px;border-radius:8px;overflow:hidden;display:flex;gap:3px;margin-bottom:22px}
+.part{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #414141;padding:15px 0;font-size:clamp(13px,1.2vw,19px)}
+.receipt small{display:block;color:#c6c6cc;line-height:1.5;margin-top:14px}
+.receipt>p{font-size:14px;margin:22px 0}
+.receipt button{width:100%;cursor:pointer;white-space:normal}
+#plan-note{display:grid;padding:18px;background:#222;border-radius:16px;margin-bottom:20px;white-space:pre-line;line-height:1.6}
+#plan-note a{color:var(--yellow)}
+#plan-note button{justify-self:start}
+.covina{background:#0859ed;color:white}
+.covina .section-kicker,.casecopy b{color:var(--yellow)}
+.covina p:not(.section-kicker){color:white;font-size:18px}
+.covina a{margin-top:12px;background:#ffda25;color:#121212}
+.receipt button{min-width:0;border:none}
+.planner>div{min-width:0}
+.casecopy .button{min-width:0}
+#plan-note a{padding-top:10px}
+@media(max-width:400px){.planner select{font-size:16px}.planner label select{width:100%;text-overflow:ellipsis}}
+.case-open{position:absolute;z-index:7;inset:0;width:100%;height:100%;background:transparent;border:0;cursor:pointer;text-align:left}
+.case-open span{position:absolute;top:22px;left:22px;padding:12px 16px;background:#080808db;color:white;border:1px solid #ffffff59;border-radius:30px}
+.case-open:hover span,.case-open:focus-visible span{background:var(--yellow);color:#111}
+.case-open:focus-visible{outline:3px solid var(--yellow);outline-offset:-6px;border-radius:28px}
+#caseview{background:#121213;color:white;border:1px solid #555;border-radius:24px;padding:0;width:min(1060px,94vw);max-height:90dvh;margin:auto;overscroll-behavior:contain}
+#caseview::backdrop{background:#000c;backdrop-filter:blur(9px)}
+body:has(#caseview[open]){overflow:hidden}
+.casegrid{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.casegrid video{width:100%;max-height:78dvh;background:black}
+.casecopy{padding:clamp(24px,4vw,54px)}
+.casecopy h2{font-size:clamp(32px,4vw,56px)}
+.casecopy p{margin:6px 0 18px;font-size:15px}
+#caseview form{position:sticky;top:0;display:flex;justify-content:flex-end;background:#121213;z-index:1;padding:10px}
+#caseview button{border:1px solid #666;border-radius:28px;padding:10px 18px;color:white;background:#222;cursor:pointer}
+.hero-bottom .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;flex-shrink:0}
+.hero-bottom p{max-width:48ch}
+.footer-links{flex-wrap:wrap;justify-content:center}
+@media(max-width:920px){.planner,.covina,.casegrid{grid-template-columns:minmax(0,1fr)}.casegrid video{max-height:40dvh}.footer-links{justify-content:flex-start}.hero-bottom .hero-actions{gap:12px}.planner select{font-size:16px}.receipt button{padding:14px;font-size:12px}}
+@media(max-width:480px){.hero-title{font-size:clamp(43px,11.3vw,54px)}.hero-bottom .hero-actions{align-items:flex-start;flex-direction:column}.receipt strong{font-size:9vw}.planner select{padding-inline:8px}}
+</style>
 </head>
 
 <body>
@@ -79,8 +132,8 @@
       <a href="#work">Work</a>
       <a href="packages/">Packages</a>
       <a href="founder/">Founder</a>
-      <a href="#capabilities">Capabilities</a>
-      <a href="#process">Process</a>
+      <a href="#studio">Studio</a>
+      <a href="#estimate">Estimator</a>
       <a href="#contact">Contact</a>
       <a href="https://communiti-hq.foolynft.chatgpt.site/" rel="noreferrer" class="hq-link">Team sign in ↗</a>
     </nav>
@@ -103,8 +156,8 @@
     <a href="#work">Work</a>
     <a href="packages/">Packages</a>
     <a href="founder/">Founder</a>
-    <a href="#capabilities">Capabilities</a>
-    <a href="#process">Process</a>
+    <a href="#studio">Studio</a>
+    <a href="#estimate">Estimator</a>
     <a href="#contact">Contact</a>
     <a href="https://communiti-hq.foolynft.chatgpt.site/" rel="noreferrer" class="hq-link">Team sign in ↗</a>
   </div>
@@ -164,31 +217,31 @@
 
       <div class="hero-content">
         <p class="eyebrow reveal">
-          Creative studio · Southern California
+          Independent creative studio · Downtown Covina, CA
         </p>
 
         <h1 class="hero-title">
           <span class="reveal">
-            Brand identity, websites
+            Make your brand
           </span>
 
           <span class="reveal italic">
-            and campaigns.
+            easy to choose.
           </span>
         </h1>
 
         <div class="hero-bottom reveal">
           <p>
-            We help businesses explain what they do and give customers a reason to choose them.
+            We help businesses explain what makes them different, then bring it to life through brand identity, websites and campaigns.
           </p>
 
-          <a
+          <div class="hero-actions"><a
             class="button button-primary magnetic"
             href="#contact"
           >
             <span>Start a project</span>
             <span aria-hidden="true">↗</span>
-          </a>
+          </a><a class="studio-link" href="#estimate">Plan a budget ↓</a></div>
         </div>
       </div>
 
@@ -282,19 +335,19 @@
           </p>
 
           <h2 class="reveal">
-            Made to be felt.
+            Inside the work.
           </h2>
         </div>
 
         <p class="section-intro reveal">
-          Real work for real businesses, communities, products and events.
+          Open a project to watch the film and see the thinking behind it.
         </p>
       </div>
 
       <div class="projects">
 
         <!-- MÁS CAFECITO -->
-        <article class="project-card project-wide interactive-card">
+        <article class="project-card project-wide interactive-card"><button type="button" class="case-open" aria-haspopup="dialog" aria-label="View Mi Cafecito case study"><span>View project ↗</span></button>
           <video
             muted
             loop
@@ -327,7 +380,7 @@
         </article>
 
         <!-- BLOCK PARTY -->
-        <article class="project-card project-tall interactive-card">
+        <article class="project-card project-tall interactive-card"><button type="button" class="case-open" aria-haspopup="dialog" aria-label="View Downtown Block Party case study"><span>View project ↗</span></button>
           <video
             muted
             loop
@@ -360,7 +413,7 @@
         </article>
 
         <!-- KATA APP DISPLAY -->
-        <article class="project-card app-showcase-card interactive-card">
+        <article class="project-card app-showcase-card interactive-card"><button type="button" class="case-open" aria-haspopup="dialog" aria-label="View Mobile Experiences case study"><span>View project ↗</span></button>
           <video
             class="app-showcase-video"
             autoplay
@@ -395,7 +448,7 @@
         </article>
 
         <!-- FLY TIMES MERCH -->
-        <article class="project-card merch-showcase-card interactive-card">
+        <article class="project-card merch-showcase-card interactive-card"><button type="button" class="case-open" aria-haspopup="dialog" aria-label="View Fly Times Merch case study"><span>View project ↗</span></button>
           <video
             class="merch-showcase-video"
             autoplay
@@ -681,7 +734,28 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
+    <section class="covina" id="studio"><div><p class="section-kicker">Downtown Covina · California</p><h2>Meet at<br>the studio.</h2></div>
+<div><p>Bring a product, your current website or a rough idea. We’ll sit down together, look at where customers get stuck and pick the first thing to tackle.</p><p>Working from somewhere else? We can meet online, too.</p><a class="button button-primary" href="mailto:work@thecommuniti.com?subject=Covina%20studio%20visit">Request a studio visit ↗</a></div></section>
+<section id="estimate" class="planner" aria-labelledby="plan-heading">
+ <div><p class="section-kicker">01 / Project planner</p>
+ <h2 id="plan-heading">What can we build?</h2>
+ <p>Pick your first priority and set a working budget. See how you might split it across the work you need.</p>
+ <form id="plan-form">
+ <label>First priority<select name="first"><option value="0">Clarify my brand</option><option value="1">Get website inquiries</option><option value="2">Promote a launch or event</option></select></label>
+ <label>Working budget in USD<input name="amount" type="number" min="1" max="9999999" step="1" inputmode="numeric" required value="3500"></label>
+ <fieldset><legend>Also include</legend>
+ <label><input type="checkbox" name="extra" value="0">Brand identity</label>
+ <label><input type="checkbox" name="extra" value="1">Website</label>
+ <label><input type="checkbox" name="extra" value="2">Campaign content</label></fieldset>
+ <button type="reset">Reset planner</button>
+ </form></div>
+ <div class="receipt"><span>02 / Estimated allocation</span>
+ <div aria-live="polite" id="plan-output"></div>
+ <p>These are planning estimates. We’ll confirm deliverables, production expenses and fees together before you commit.</p>
+ <button type="submit" form="plan-form" class="button button-primary">Add plan to inquiry ↓</button>
+ <small>Review and edit before sending.</small></div>
+</section>
+<!-- CONTACT -->
     <section
       class="contact section"
       id="contact"
@@ -719,6 +793,7 @@
           <input type="hidden" name="_url" value="https://thecommuniti.com/#contact">
           <input class="form-honey" type="text" name="_honey" tabindex="-1" autocomplete="off">
 
+          <div id="plan-note" hidden><span></span><a href="#estimate">Edit plan ↑</a><button id="remove-plan" type="button">Remove plan</button></div><input type="hidden" name="planning">
           <div class="form-grid">
             <label>
               <span>Your name *</span>
@@ -798,6 +873,7 @@
       <a href="founder/">Founder</a>
       <a href="mailto:work@thecommuniti.com">Email</a>
       <a href="https://x.com/TheCommuniti" target="_blank" rel="me noopener">X</a>
+      <a href="https://communiti-hq.foolynft.chatgpt.site/" rel="noreferrer">Client portal ↗</a>
       <a href="https://communiti-hq.foolynft.chatgpt.site/" rel="noreferrer" class="hq-link">Team sign in ↗</a>
     </div>
 
@@ -816,11 +892,102 @@
       for (const key of ["name", "email", "business", "phone", "service", "budget", "timeline", "message"]) {
         copy.set(key, String(fields.get(key) || ""));
       }
+      if(fields.get("planning"))copy.set("message",fields.get("planning")+"\n\n"+copy.get("message"));
       const url = "https://communiti-inquiries.foolynft.chatgpt.site/api/inquiries";
       fetch(url, {method: "POST", body: copy, keepalive: true, credentials: "omit", referrerPolicy: "origin"})
         .catch(() => { /* FormSubmit remains the email fallback. */ });
     });
   </script>
   <script src="script.js"></script>
+<script>(() => {
+ const form=document.querySelector('#plan-form')
+ const labels=['Brand Foundation','Digital Launch','Content Campaign']
+ const ideas=['Clarify your message and test it on a key brand touchpoint.','Map the path from your homepage to an inquiry.','Choose the story, audience and first piece of launch content.']
+ const money=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})
+ function draw(){
+  const primary=Number(form.elements.first.value)
+  const amount=form.elements.amount.valueAsNumber
+  const selected=[primary]
+  for(const el of form.querySelectorAll('[name=extra]')){
+   el.closest('label').hidden=Number(el.value)===primary
+   if(el.closest('label').hidden)el.checked=false
+   else if(el.checked)selected.push(Number(el.value))
+  }
+  const output=document.querySelector('#plan-output')
+  if(!form.checkValidity()||amount<selected.length){output.textContent='Enter a whole dollar budget of at least '+money(selected.length)+'.';return}
+  const share=Math.max(1,Math.round(amount*.4/(selected.length-1||1)))
+  const parts=selected.map((id,i)=>({id,value:i?share:amount-share*(selected.length-1)}))
+  output.innerHTML='<strong>'+money(amount)+'</strong><div class="allocation">'+parts.map(p=>'<i style="flex:'+p.value+';background:'+['#286fff','#ffd21c','#fa554b'][p.id]+'"></i>').join('')+'</div>'+parts.map(p=>'<div class="part"><b>'+labels[p.id]+'</b><b>'+money(p.value)+'</b></div>').join('')+'<p><b>First step</b><br>'+ideas[primary]+'</p>'+(parts.length>1?'<small>About 60% goes toward your first priority. The rest is split across the other work.</small>':'')
+  return {parts,amount}
+ }
+ form.addEventListener('input',draw)
+ form.addEventListener('reset',()=>requestAnimationFrame(draw))
+ form.addEventListener('submit',e=>{
+  e.preventDefault()
+  const plan=draw()
+  if(!plan)return
+  const contact=document.querySelector('.project-form')
+  const f=contact.elements
+  const summary='Working budget · '+money(plan.amount)+'\n'+plan.parts.map(p=>labels[p.id]+' — '+money(p.value)).join('\n')
+  const previous=document.getElementById('plan-note')
+  previous.hidden=false
+  previous.querySelector('span').textContent=summary
+  f.planning.value=summary
+  if(!f.service.value||f.service.dataset.planned===f.service.value) {
+   f.service.selectedIndex=plan.parts.length>1?10:[1,2,5][plan.parts[0].id]
+   f.service.dataset.planned=f.service.value
+  }
+  if(!f.budget.value||f.budget.dataset.planned===f.budget.value){
+   f.budget.selectedIndex=1+[1000,2500,5000,10000].filter(n=>plan.amount>=n).length
+   f.budget.dataset.planned=f.budget.value
+  }
+  location.hash='contact'
+  contact.scrollIntoView({block:'start'})
+  f.namedItem('name').focus({preventScroll:true})
+ })
+ document.getElementById('remove-plan').onclick=()=>{
+  const f=document.querySelector('.project-form').elements
+  f.planning.value=''
+  document.getElementById('plan-note').hidden=true
+  for(const el of [f.budget,f.service])if(el.dataset.planned===el.value)el.selectedIndex=0
+ }
+ const preset=new URLSearchParams(location.search).get('plan')
+ if(['0','1','2'].includes(preset))form.elements.first.value=preset
+ draw()
+})()</script>
+<dialog id="caseview" aria-labelledby="case-title">
+ <form method="dialog"><button>Close ×</button></form>
+ <div class="casegrid"><video preload="none" playsinline controls aria-label="Project video"></video>
+ <div class="casecopy"><h2 id="case-title"></h2><b>The challenge</b><p></p><b>Creative approach</b><p></p><b>Finished work</b><p></p><a class="button button-primary" href="#estimate">Plan a similar project ↗</a></div></div>
+</dialog>
+<script>
+(()=>{
+ const stories=[
+ ['How do you give someone a feel for a café before their first visit?', 'Use the rhythm of a short commercial to make the shop itself the invitation. The audience can get a sense of the place before deciding to stop in.', 'A Mi Cafecito commercial for social channels.',2],
+ ['A block party lasts a day. How can the organizers show new visitors what it felt like?', 'Build a short commercial from the event footage. A recap gives returning guests something to share and newcomers a preview of the next gathering.', 'A promotional event film the organizers can share after the block party.',2],
+ ['How can someone understand a mobile product before installing it?', 'Use a screen walkthrough so viewers can see the interface in context.', 'A video demonstration of the Kata mobile experience.',1],
+ ['How can a clothing drop carry the character of the brand online?', 'Use motion to show the collection as a whole. Each piece appears in the same visual world, so the viewer can recognize the drop across products.', 'A Fly Times merchandise video for the collection.',2]
+ ]
+ const dialog=document.querySelector('#caseview'),video=dialog.querySelector('video')
+ document.querySelectorAll('.case-open').forEach((button,i)=>{
+  const card=button.closest('article')
+  button.onclick=()=>{
+   card.querySelector('video').pause()
+   video.src=card.querySelector('source').src
+   dialog.querySelector('h2').textContent=card.querySelector('h3').textContent.trim()
+   dialog.querySelectorAll('p').forEach((p,n)=>p.textContent=stories[i][n])
+   dialog.querySelector('a').onclick=()=>{
+    dialog.close()
+    const select=document.querySelector('#plan-form select')
+    select.value=stories[i][3]
+    select.dispatchEvent(new Event('input',{bubbles:true}))
+   }
+   dialog.showModal()
+   dialog.scrollTop=0
+  }
+ })
+ dialog.onclose=()=>{video.pause();video.removeAttribute('src');video.load()}
+})()
+</script>
 </body>
 </html>
