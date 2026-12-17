@@ -104,6 +104,7 @@ body:has(#caseview[open]){overflow:hidden}
 @media(max-width:920px){.planner,.covina,.casegrid{grid-template-columns:minmax(0,1fr)}.casegrid video{max-height:40dvh}.footer-links{justify-content:flex-start}.hero-bottom .hero-actions{gap:12px}.planner select{font-size:16px}.receipt button{padding:14px;font-size:12px}}
 @media(max-width:480px){.hero-title{font-size:clamp(43px,11.3vw,54px)}.hero-bottom .hero-actions{align-items:flex-start;flex-direction:column}.receipt strong{font-size:9vw}.planner select{padding-inline:8px}}
 </style>
+  <link rel="stylesheet" href="/studio-refine.css?v=1">
 </head>
 
 <body>
@@ -132,7 +133,7 @@ body:has(#caseview[open]){overflow:hidden}
       <a href="#work">Work</a>
       <a href="packages/">Packages</a>
       <a href="founder/">Founder</a>
-      <a href="#studio">Studio</a>
+      <a href="#diagnostic">Brand check</a><a href="#studio">Studio</a>
       <a href="#estimate">Estimator</a>
       <a href="#contact">Contact</a>
       <a href="https://communiti-hq.foolynft.chatgpt.site/" rel="noreferrer" class="hq-link">Team sign in ↗</a>
@@ -156,7 +157,7 @@ body:has(#caseview[open]){overflow:hidden}
     <a href="#work">Work</a>
     <a href="packages/">Packages</a>
     <a href="founder/">Founder</a>
-    <a href="#studio">Studio</a>
+    <a href="#diagnostic">Brand check</a><a href="#studio">Studio</a>
     <a href="#estimate">Estimator</a>
     <a href="#contact">Contact</a>
     <a href="https://communiti-hq.foolynft.chatgpt.site/" rel="noreferrer" class="hq-link">Team sign in ↗</a>
@@ -236,18 +237,18 @@ body:has(#caseview[open]){overflow:hidden}
           </p>
 
           <div class="hero-actions"><a
-            class="button button-primary magnetic"
+            class="button button-primary"
             href="#contact"
           >
             <span>Start a project</span>
             <span aria-hidden="true">↗</span>
-          </a><a class="studio-link" href="#estimate">Plan a budget ↓</a></div>
+          </a><a class="studio-link" href="#diagnostic">Check my brand ↓</a></div>
         </div>
       </div>
 
       <a
         class="scroll-cue"
-        href="#statement"
+        href="#diagnostic"
         aria-label="Scroll to explore"
       >
         <span>Scroll to explore</span>
@@ -255,30 +256,15 @@ body:has(#caseview[open]){overflow:hidden}
       </a>
     </section>
 
-    <!-- STATEMENT -->
-    <section
-      class="statement section"
-      id="statement"
-    >
-      <p class="section-kicker reveal">
-        What we do
-      </p>
-
-      <h2 class="statement-title">
-        <span class="reveal">
-          We turn ideas into
-        </span>
-
-        <span class="reveal accent-text">
-          brands people remember.
-        </span>
-      </h2>
-
-      <p class="statement-copy reveal">
-        We start by asking who you want to reach and what they should do next. That guides the work, from your first logo to the site where customers book or buy.
-      </p>
-    </section>
-
+    <section id="diagnostic" class="diagnosis" aria-labelledby="diagnosis-title">
+  <div>
+    <span class="tag">Brand diagnostic</span>
+    <h2 id="diagnosis-title">Where does your<br>brand <em>need work?</em></h2>
+    <p>Answer five questions about how people find, recognize and choose your business. Get one thing to try this week. No email required.</p>
+    <a href="#work">Skip to selected work ↓</a>
+  </div>
+  <div id="brand-check"><noscript>Enable JavaScript for the diagnostic or <a href="#contact">talk to the studio</a>.</noscript></div>
+</section>
     <!-- SERVICES TICKER -->
     <section
       class="ticker"
@@ -738,7 +724,7 @@ body:has(#caseview[open]){overflow:hidden}
 <div><p>Bring a product, your current website or a rough idea. We’ll sit down together, look at where customers get stuck and pick the first thing to tackle.</p><p>Working from somewhere else? We can meet online, too.</p><a class="button button-primary" href="mailto:work@thecommuniti.com?subject=Covina%20studio%20visit">Request a studio visit ↗</a></div></section>
 <section id="estimate" class="planner" aria-labelledby="plan-heading">
  <div><p class="section-kicker">01 / Project planner</p>
- <h2 id="plan-heading">What can we build?</h2>
+ <h2 id="plan-heading">Plan your budget.</h2>
  <p>Pick your first priority and set a working budget. See how you might split it across the work you need.</p>
  <form id="plan-form">
  <label>First priority<select name="first"><option value="0">Clarify my brand</option><option value="1">Get website inquiries</option><option value="2">Promote a launch or event</option></select></label>
@@ -749,7 +735,7 @@ body:has(#caseview[open]){overflow:hidden}
  <label><input type="checkbox" name="extra" value="2">Campaign content</label></fieldset>
  <button type="reset">Reset planner</button>
  </form></div>
- <div class="receipt"><span>02 / Estimated allocation</span>
+ <div class="receipt"><span>02 / Suggested split</span>
  <div aria-live="polite" id="plan-output"></div>
  <p>These are planning estimates. We’ll confirm deliverables, production expenses and fees together before you commit.</p>
  <button type="submit" form="plan-form" class="button button-primary">Add plan to inquiry ↓</button>
@@ -793,7 +779,7 @@ body:has(#caseview[open]){overflow:hidden}
           <input type="hidden" name="_url" value="https://thecommuniti.com/#contact">
           <input class="form-honey" type="text" name="_honey" tabindex="-1" autocomplete="off">
 
-          <div id="plan-note" hidden><span></span><a href="#estimate">Edit plan ↑</a><button id="remove-plan" type="button">Remove plan</button></div><input type="hidden" name="planning">
+          <div id="brand-note" hidden><span></span><br><button type="button">Remove result</button></div><input type="hidden" name="diagnostic"><div id="plan-note" hidden><span></span><a href="#estimate">Edit plan ↑</a><button id="remove-plan" type="button">Remove plan</button></div><input type="hidden" name="planning">
           <div class="form-grid">
             <label>
               <span>Your name *</span>
@@ -860,26 +846,10 @@ body:has(#caseview[open]){overflow:hidden}
     </section>
   </main>
 
-  <footer>
-    <a
-      class="footer-brand"
-      href="#top"
-    >
-      THE COMMUNITI
-    </a>
-
-    <div class="footer-links">
-      <a href="packages/">Packages</a>
-      <a href="founder/">Founder</a>
-      <a href="mailto:work@thecommuniti.com">Email</a>
-      <a href="https://x.com/TheCommuniti" target="_blank" rel="me noopener">X</a>
-      <a href="https://communiti-hq.foolynft.chatgpt.site/" rel="noreferrer">Client portal ↗</a>
-      <a href="https://communiti-hq.foolynft.chatgpt.site/" rel="noreferrer" class="hq-link">Team sign in ↗</a>
-    </div>
-
-    <p>
-      © <span id="year"></span> The Communiti
-    </p>
+  <footer class="studio-foot">
+    <a href="/">The Communiti <small>  © <span id="year">2026</span></small></a>
+    <div><a href="/#work">Work</a><a href="/packages/">Packages</a><a href="/founder/">Founder</a><a href="/#diagnostic">Brand diagnostic</a><a href="mailto:work@thecommuniti.com">Email ↗</a><a href="https://x.com/TheCommuniti" target="_blank" rel="me noopener">X ↗</a></div>
+    <div class="staff"><a href="https://communiti-hq.foolynft.chatgpt.site/" rel="noreferrer">Client portal ↗</a><a href="/hq/">Team sign in ↗</a></div>
   </footer>
 
   <script>
@@ -893,6 +863,7 @@ body:has(#caseview[open]){overflow:hidden}
         copy.set(key, String(fields.get(key) || ""));
       }
       if(fields.get("planning"))copy.set("message",fields.get("planning")+"\n\n"+copy.get("message"));
+      if(fields.get("diagnostic"))copy.set("message",fields.get("diagnostic")+"\n\n"+copy.get("message"));
       const url = "https://communiti-inquiries.foolynft.chatgpt.site/api/inquiries";
       fetch(url, {method: "POST", body: copy, keepalive: true, credentials: "omit", referrerPolicy: "origin"})
         .catch(() => { /* FormSubmit remains the email fallback. */ });
@@ -917,7 +888,7 @@ body:has(#caseview[open]){overflow:hidden}
   if(!form.checkValidity()||amount<selected.length){output.textContent='Enter a whole dollar budget of at least '+money(selected.length)+'.';return}
   const share=Math.max(1,Math.round(amount*.4/(selected.length-1||1)))
   const parts=selected.map((id,i)=>({id,value:i?share:amount-share*(selected.length-1)}))
-  output.innerHTML='<strong>'+money(amount)+'</strong><div class="allocation">'+parts.map(p=>'<i style="flex:'+p.value+';background:'+['#286fff','#ffd21c','#fa554b'][p.id]+'"></i>').join('')+'</div>'+parts.map(p=>'<div class="part"><b>'+labels[p.id]+'</b><b>'+money(p.value)+'</b></div>').join('')+'<p><b>First step</b><br>'+ideas[primary]+'</p>'+(parts.length>1?'<small>About 60% goes toward your first priority. The rest is split across the other work.</small>':'')
+  output.innerHTML='<strong>'+money(amount)+'</strong><div class="allocation">'+parts.map(p=>'<i style="flex:'+p.value+';background:'+['#286fff','#ffd21c','#fa554b'][p.id]+'"></i>').join('')+'</div>'+parts.map(p=>'<div class="part" style="--dot:'+['#286fff','#ffd21c','#fa554b'][p.id]+'"><b>'+labels[p.id]+'</b><b>'+money(p.value)+'</b></div>').join('')+'<p><b>First step</b><br>'+ideas[primary]+'</p>'+(parts.length>1?'<small>About 60% goes toward your first priority. The rest is split across the other work.</small>':'')
   return {parts,amount}
  }
  form.addEventListener('input',draw)
@@ -989,5 +960,6 @@ body:has(#caseview[open]){overflow:hidden}
  dialog.onclose=()=>{video.pause();video.removeAttribute('src');video.load()}
 })()
 </script>
+  <script src="/studio-check.js?v=1"></script>
 </body>
 </html>
