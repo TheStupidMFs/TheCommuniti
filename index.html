@@ -790,6 +790,21 @@
     </p>
   </footer>
 
+  <script>
+    // Keep the ordinary FormSubmit POST independent of the HQ copy.
+    document.querySelector("form.project-form")?.addEventListener("submit", function (event) {
+      if (event.defaultPrevented || !this.checkValidity()) return;
+      const fields = new FormData(this);
+      if (fields.get("_honey")) return;
+      const copy = new URLSearchParams();
+      for (const key of ["name", "email", "business", "phone", "service", "budget", "timeline", "message"]) {
+        copy.set(key, String(fields.get(key) || ""));
+      }
+      const url = "https://communiti-inquiries.foolynft.chatgpt.site/api/inquiries";
+      fetch(url, {method: "POST", body: copy, keepalive: true, credentials: "omit", referrerPolicy: "origin"})
+        .catch(() => { /* FormSubmit remains the email fallback. */ });
+    });
+  </script>
   <script src="script.js"></script>
 </body>
 </html>
