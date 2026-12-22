@@ -66,7 +66,7 @@ if(hero){
  more.onclick=()=>{
   const expand=more.getAttribute('aria-expanded')==='false'
   more.setAttribute('aria-expanded',expand)
-  more.textContent=expand?'Show fewer projects ↑':'Show all 8 projects ↓'
+  more.textContent=expand?'Show fewer projects ↑':'Show more ↓'
   if(expand)$('.c4').focus();else more.focus()
  }
  for(const trigger of document.querySelectorAll('[data-open]')){
