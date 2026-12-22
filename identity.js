@@ -83,7 +83,7 @@ if(hero){
  }
  const contact=$('.project-form'),f=contact.elements,service=f.service
  const plan=planFor(query.get('plan'),Number(query.get('amount')),query.getAll('extra'))
- if(location.hash==='#estimate')location.replace('/packages/'+location.search+'#estimate')
+ 
  function pick(i,from){
   if(!service.value||service.dataset.from===from){service.selectedIndex=i;service.dataset.from=from}
  }
@@ -154,7 +154,7 @@ if(hero){
    const report=['The Communiti — '+new Date().toLocaleDateString(),summary,...questions.map(([label,,options],j)=>label+' — '+options[answers[j]]),'This week',...steps,'Self-assessment only. Each answer contributes 0, 10 or 20 points.','https://thecommuniti.com/#diagnostic'].join('\n\n')
    let prior=''
    try{prior=localStorage.getItem('studioCheck')||''}catch{}
-   box.innerHTML='<small>Your profile · '+score+'/100</small><h3 tabindex="-1">'+profiles[i]+'</h3><p>Self-assessment only. Each answer adds 0, 10 or 20 points.</p><p id="prior"></p><b>Three things to try this week</b><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p>Suggested service · '+offer+'</p><button class="cta" id="include">Include result in inquiry ↓</button><div class="actions"><button id="print">Print / PDF</button><button id="save">Save text ↓</button><button id="compare">Remember on device</button><button id="remind">30-day reminder ↓</button><button id="share">Share profile ↗</button></div><button data-back>← Back</button><button data-reset>Start over</button>'
+   box.innerHTML='<small>Your profile · '+score+'/100</small><h3 tabindex="-1">'+profiles[i]+'</h3><p>Self-assessment only. Each answer adds 0, 10 or 20 points.</p><p id="prior"></p><b>Three things to try this week</b><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p>Suggested service · '+offer+'</p><button class="cta" id="include">Add result &amp; service to cart ↑</button><div class="actions"><button id="print">Print / PDF</button><button id="save">Save text ↓</button><button id="compare">Remember on device</button><button id="remind">30-day reminder ↓</button><button id="share">Share profile ↗</button></div><button data-back>← Back</button><button data-reset>Start over</button>'
    if(prior)$('#prior').textContent='Previous check · '+prior
    $('#compare').onclick=e=>{try{localStorage.setItem('studioCheck',new Date().toLocaleDateString()+' · '+summary);e.target.textContent='Saved on this device'}catch{e.target.textContent='Use Save report instead'}}
    $('#print').onclick=()=>window.print()
@@ -171,7 +171,7 @@ if(hero){
    $('#include').onclick=()=>{
     pick([1,9,2,9,1,5][i],'check')
     note.hidden=false;note.querySelector('span').textContent=f.diagnostic.value='Brand diagnostic · '+summary
-    location.hash='contact';contact.scrollIntoView();f.namedItem('name').focus({preventScroll:true})
+    window.addStudioItems?.([['brand','clarity','site','clarity','brand','campaign'][i]]);location.hash='cart'
    }
    $('[data-reset]').onclick=()=>{step=0;answers.length=0;detach();render()}
    track('check_complete',offer)
