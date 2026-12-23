@@ -59,11 +59,11 @@
       const [label,title,choices]=questions[step]
       box.innerHTML='<div class="steptext">'+label+'<span>0'+(step+1)+' / 05</span></div><div class="meter" aria-hidden="true">'+questions.map((_,i)=>'<i class="'+(i<=step?'done':'')+'"></i>').join('')+'</div><h3 tabindex="-1">'+title+'</h3>'+
         choices.map((a,i)=>'<button type="button" class="answer" aria-pressed="'+(answers[step]===i)+'"><span>'+('ABC'[i])+'</span>'+a+'</button>').join('')+
-        (step?'<button type="button" data-back>← Back</button>':'')
+        (step?'<button type="button" data-back><svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg> Back</button>':'')
       box.querySelectorAll('.answer').forEach((el,i)=>el.onclick=()=>{if(answers[step]!==i)detach();answers[step++]=i;render()})
     }else{
       const [title,advice,offer]=result()
-      box.innerHTML='<div class="steptext">Your first priority <span>05 / 05</span></div><h3 tabindex="-1">'+title+'</h3><p>'+advice+'</p><p>Want help? Ask us about <strong>'+offer+'</strong>.</p><div class="actions"><button type="button" class="go">Include result in inquiry ↓</button><button type="button" data-back>← Back</button><button type="button" data-reset>Start over</button></div>'
+      box.innerHTML='<div class="steptext">Your first priority <span>05 / 05</span></div><h3 tabindex="-1">'+title+'</h3><p>'+advice+'</p><p>Want help? Ask us about <strong>'+offer+'</strong>.</p><div class="actions"><button type="button" class="go">Include result in inquiry <svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></button><button type="button" data-back><svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg> Back</button><button type="button" data-reset>Start over</button></div>'
       box.querySelector('[data-reset]').onclick=()=>{detach();answers.length=0;step=0;render()}
       box.querySelector('.go').onclick=()=>{
         field.value='Brand diagnostic · '+title+' · Suggested service — '+offer

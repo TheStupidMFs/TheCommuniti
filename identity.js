@@ -48,7 +48,7 @@ if(form){
   const params=new URLSearchParams(new FormData(form))
   params.set('plan',f.first.value);params.delete('first')
   track('plan_added')
-  location.assign('/?'+params+'#contact')
+  window.open('/?'+params+'#contact','_blank','noopener,noreferrer')
  }
  draw()
 }
@@ -57,16 +57,42 @@ if(hero){
  hero.ontimeupdate=()=>{if(hero.currentTime>=11)hero.currentTime=1.2}
  const pause=$('#pause')
  const play=v=>v.play().catch(()=>{})
- const sync=()=>{pause.textContent=hero.paused?'▷':'Ⅱ';pause.setAttribute('aria-label',hero.paused?'Play background video':'Pause background video')}
+ const sync=()=>{pause.innerHTML=hero.paused?'<svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l14-8Z"/></svg>':'<svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg>';pause.setAttribute('aria-label',hero.paused?'Play background video':'Pause background video')}
  hero.onplay=hero.onpause=sync
  pause.onclick=()=>hero.paused?play(hero):hero.pause()
  sync()
+ const previews=[...document.querySelectorAll('.card video')]
+ const visible=new Set()
+ const motion=matchMedia('(prefers-reduced-motion:reduce)')
+ function updatePreviews(){
+  for(const clip of previews){
+   if(!visible.has(clip)||motion.matches||navigator.connection?.saveData||document.hidden||document.querySelector('dialog[open]')){
+    clip.pause()
+    continue
+   }
+   if(!clip.hasAttribute('src'))clip.src=clip.dataset.src
+   clip.muted=true
+   play(clip)
+  }
+ }
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries){
+    if(entry.isIntersecting)visible.add(entry.target)
+    else visible.delete(entry.target)
+   }
+   updatePreviews()
+  })
+  previews.forEach(clip=>observer.observe(clip))
+  document.addEventListener('visibilitychange',updatePreviews)
+  motion.addEventListener('change',updatePreviews)
+ }
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!navigator.connection?.saveData)play(hero)
  const more=$('#more')
  more.onclick=()=>{
   const expand=more.getAttribute('aria-expanded')==='false'
   more.setAttribute('aria-expanded',expand)
-  more.textContent=expand?'Show fewer projects ↑':'Show more ↓'
+  more.innerHTML=expand?'Show fewer projects <svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3m-8 8 8-8 8 8"/></svg>':'Show more <svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg>'
   if(expand)$('.c4').focus();else more.focus()
  }
  for(const trigger of document.querySelectorAll('[data-open]')){
@@ -75,9 +101,10 @@ if(hero){
   trigger.onclick=()=>{
    const resume=!hero.paused
    hero.pause();dialog.showModal();dialog.scrollTop=0
-   if(video)play(video)
+   updatePreviews()
+   if(video){video.muted=true;play(video)}
    track('work_open',dialog.id)
-   dialog.onclose=()=>{if(video)video.pause();if(resume)play(hero)}
+   dialog.onclose=()=>{if(video)video.pause();updatePreviews();if(resume)play(hero)}
   }
   dialog.querySelector('.close').onclick=()=>dialog.close()
  }
@@ -142,7 +169,7 @@ if(hero){
    const [label,title,choices]=questions[step]
    box.innerHTML='<div class="steptext">'+label+'<span>0'+(step+1)+' / 05</span></div><progress max="5" value="'+(step+1)+'"></progress><h3 tabindex="-1">'+title+'</h3>'+
    choices.map((a,i)=>'<button class="answer" aria-pressed="'+(answers[step]===i)+'">'+('ABC'[i])+' &nbsp; '+a+'</button>').join('')+
-   (step?'<button data-back>← Back</button>':'')
+   (step?'<button data-back><svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg> Back</button>':'')
    box.querySelectorAll('.answer').forEach((el,i)=>el.onclick=()=>{if(!step)track('check_start');if(answers[step]!==i)detach();answers[step++]=i;render()})
   }else{
    const rank=[1,2,3,0,4].sort((a,b)=>answers[a]-answers[b])
@@ -154,7 +181,7 @@ if(hero){
    const report=['The Communiti — '+new Date().toLocaleDateString(),summary,...questions.map(([label,,options],j)=>label+' — '+options[answers[j]]),'This week',...steps,'Self-assessment only. Each answer contributes 0, 10 or 20 points.','https://thecommuniti.com/#diagnostic'].join('\n\n')
    let prior=''
    try{prior=localStorage.getItem('studioCheck')||''}catch{}
-   box.innerHTML='<small>Your profile · '+score+'/100</small><h3 tabindex="-1">'+profiles[i]+'</h3><p>Self-assessment only. Each answer adds 0, 10 or 20 points.</p><p id="prior"></p><b>Three things to try this week</b><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p>Suggested service · '+offer+'</p><button class="cta" id="include">Add result &amp; service to cart ↑</button><div class="actions"><button id="print">Print / PDF</button><button id="save">Save text ↓</button><button id="compare">Remember on device</button><button id="remind">30-day reminder ↓</button><button id="share">Share profile ↗</button></div><button data-back>← Back</button><button data-reset>Start over</button>'
+   box.innerHTML='<small>Your profile · '+score+'/100</small><h3 tabindex="-1">'+profiles[i]+'</h3><p>Self-assessment only. Each answer adds 0, 10 or 20 points.</p><p id="prior"></p><b>Three things to try this week</b><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p>Suggested service · '+offer+'</p><button class="cta" id="include">Add result &amp; service to cart <svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></button><div class="actions"><button id="print">Print / PDF</button><button id="save">Save text <svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></button><button id="compare">Remember on device</button><button id="remind">30-day reminder <svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></button><button id="share">Share profile <svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div><button data-back><svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg> Back</button><button data-reset>Start over</button>'
    if(prior)$('#prior').textContent='Previous check · '+prior
    $('#compare').onclick=e=>{try{localStorage.setItem('studioCheck',new Date().toLocaleDateString()+' · '+summary);e.target.textContent='Saved on this device'}catch{e.target.textContent='Use Save report instead'}}
    $('#print').onclick=()=>window.print()

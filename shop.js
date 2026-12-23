@@ -44,7 +44,7 @@
   }
   el('#cartlink').textContent='Cart ('+chosen.length+')'
   el('#clear').hidden=!chosen.length&&!budget&&!date.value&&!prior&&!visit
-  el('#review').textContent=callOnly?'Request a free call ↓':chosen.length?'Request a quote ↓':'Ask the studio ↓'
+  el('#review').innerHTML=callOnly?'Request a free call <svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg>':chosen.length?'Request a quote <svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg>':'Ask the studio <svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg>'
   el('#amount').textContent=budget?amount:'Open'
   spend.setAttribute('aria-valuetext',budget?amount:'Open budget')
   spend.style.setProperty('--pct',budget/200+'%')
@@ -74,8 +74,8 @@
  window.addStudioItems=ids=>{for(const id of ids)byId(id).checked=true;draw()}
  for(const b of all('[data-kit]'))b.onclick=()=>{window.addStudioItems(b.dataset.kit.split(' '));if(innerWidth<=900)location.hash='cart'}
  for(const b of all('[data-q]'))b.onclick=()=>{b.closest('.qty').querySelector('input').value=b.dataset.q;draw()}
- for(const a of all('[data-project]'))a.onclick=()=>{a.closest('dialog').close();window.addStudioItems([['brand','site','campaign'][a.dataset.project]])}
- el('#visit').onclick=()=>{visit=true;draw()}
+ for(const a of all('[data-project]'))a.onclick=()=>{a.closest('dialog').close();window.addStudioItems([['brand','site','campaign'][a.dataset.project]]);location.hash='services'}
+ el('#visit').onclick=()=>{visit=true;draw();location.hash='contact'}
  el('#services').oninput=draw;
  for(const x of items){const q=qty(x);if(q)q.oninput=()=>{if(!q.validity.valid)q.closest('details').open=true}}
  el('#goals').onchange=draw
@@ -95,7 +95,8 @@
   const field=bad?qty(bad):date
   field.scrollIntoView({block:'center'});field.reportValidity()
  }
- el('#review').onclick=valid
+ el('#cartlink').onclick=()=>{location.hash='cart'}
+ el('#review').onclick=e=>{valid(e);if(!e.defaultPrevented)location.hash='contact'}
  form.addEventListener('submit',valid,true)
  try{
   const saved=JSON.parse(sessionStorage.getItem(key))
