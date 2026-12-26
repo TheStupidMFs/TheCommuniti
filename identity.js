@@ -48,7 +48,7 @@ if(form){
   const params=new URLSearchParams(new FormData(form))
   params.set('plan',f.first.value);params.delete('first')
   track('plan_added')
-  window.open('/?'+params+'#contact','_blank','noopener,noreferrer')
+  location.assign('/?'+params+'#contact')
  }
  draw()
 }
