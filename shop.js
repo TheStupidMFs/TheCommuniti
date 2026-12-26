@@ -49,7 +49,8 @@
   spend.setAttribute('aria-valuetext',budget?amount:'Open budget')
   spend.style.setProperty('--pct',budget/200+'%')
   if(prior)sum.unshift(prior)
-  if(visit)sum.push('Request a visit in Downtown Covina')
+  el('#visit-time').hidden=!visit
+  if(visit)sum.push('In-person consultation requested'+(f.availability.value.trim()?' · '+f.availability.value.trim():''))
   if(budget)sum.push('Budget target '+amount)
   if(date.value)sum.push('Requested date '+date.value)
   const active=sum.length>0
@@ -59,7 +60,7 @@
   const index=chosen.length>1?10:({logo:1,flyer:8,video:6,ads:5,photo:6,packaging:7,brand:1,clarity:9,site:2,campaign:5,call:9})[chosen[0]?.dataset.item]||10
   if(chosen.length&&!prior)f.service.dataset.from="cart"
   if(budget)f.budget.dataset.from="cart"
-  auto(f.service,chosen.length?f.service.options[index].value:visit?f.service.options[11].value:'')
+  auto(f.service,chosen.length?f.service.options[index].value:visit?f.service.options[9].value:'')
   auto(f.budget,active?f.budget.options[budget?1+[1000,2500,5000,10000].filter(v=>budget>=v).length:6].value:'')
   auto(f.timeline,date.value)
   f.service.closest('label').hidden=chosen.length>0&&!!f.service.value
@@ -74,7 +75,8 @@
  window.addStudioItems=ids=>{for(const id of ids)byId(id).checked=true;draw()}
  for(const b of all('[data-kit]'))b.onclick=()=>{window.addStudioItems(b.dataset.kit.split(' '));if(innerWidth<=900)location.hash='cart'}
  for(const b of all('[data-q]'))b.onclick=()=>{b.closest('.qty').querySelector('input').value=b.dataset.q;draw()}
- for(const a of all('[data-project]'))a.onclick=()=>{a.closest('dialog').close();window.addStudioItems([['brand','site','campaign'][a.dataset.project]]);location.hash='services'}
+ for(const a of all('[data-project]'))a.onclick=()=>{a.closest('dialog').close();window.addStudioItems([a.dataset.project]);location.hash='services'}
+ f.availability.oninput=draw
  el('#visit').onclick=()=>{visit=true;draw();location.hash='contact'}
  el('#services').oninput=draw;
  for(const x of items){const q=qty(x);if(q)q.oninput=()=>{if(!q.validity.valid)q.closest('details').open=true}}
@@ -82,7 +84,7 @@
  const resetPlan=el('#remove-plan').onclick
  el('#clear').onclick=()=>{
   for(const x of items){x.checked=false;const q=qty(x);if(q)q.value=q.defaultValue}
-  date.value='';spend.value=0;prior='';visit=false
+  date.value='';spend.value=0;prior='';visit=false;f.availability.value=''
   for(const field of [f.service,f.budget])if(field.dataset.from==='plan')field.selectedIndex=0
   draw()
  }

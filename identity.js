@@ -66,7 +66,7 @@ if(hero){
  const motion=matchMedia('(prefers-reduced-motion:reduce)')
  function updatePreviews(){
   for(const clip of previews){
-   if(!visible.has(clip)||motion.matches||navigator.connection?.saveData||document.hidden||document.querySelector('dialog[open]')){
+   if(clip.closest("[hidden]")||!visible.has(clip)||motion.matches||navigator.connection?.saveData||document.hidden||document.querySelector('dialog[open]')){
     clip.pause()
     continue
    }
@@ -88,13 +88,47 @@ if(hero){
   motion.addEventListener('change',updatePreviews)
  }
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!navigator.connection?.saveData)play(hero)
- const more=$('#more')
- more.onclick=()=>{
-  const expand=more.getAttribute('aria-expanded')==='false'
-  more.setAttribute('aria-expanded',expand)
-  more.innerHTML=expand?'Show fewer projects <svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3m-8 8 8-8 8 8"/></svg>':'Show more <svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg>'
-  if(expand)$('.c4').focus();else more.focus()
+ const work=$('#work')
+ const slides=[...work.querySelectorAll('.slide')]
+ const groups=[...work.querySelectorAll('[data-group]')]
+ let current=0
+ function showSlide(index){
+  slides[current].querySelector('video')?.pause()
+  slides[current].hidden=true
+  current=(index+slides.length)%slides.length
+  const active=slides[current]
+  active.hidden=false
+  $('#position').textContent=String(current+1).padStart(2,'0')+' / '+slides.length
+  for(const b of groups)b.setAttribute('aria-pressed',String(b.dataset.group===active.dataset.category))
  }
+ $('#previous').onclick=()=>showSlide(current-1)
+ $('#next').onclick=()=>showSlide(current+1)
+ for(const b of groups)b.onclick=()=>showSlide(slides.findIndex(s=>s.dataset.category===b.dataset.group))
+ work.addEventListener('keydown',e=>{
+  if(e.target.closest('dialog')||!['ArrowLeft','ArrowRight'].includes(e.key))return
+  e.preventDefault()
+  const refocus=e.target.closest('.slide')
+  showSlide(current+(e.key==='ArrowRight'?1:-1))
+  if(refocus)slides[current].querySelector('button').focus({preventScroll:true})
+ })
+ const deck=work.querySelector('.slides')
+ let start=null,swiped=false
+ deck.addEventListener('touchstart',e=>{
+  start=e.touches.length===1?e.touches[0]:null
+  swiped=false
+ },{passive:true})
+ deck.addEventListener('touchend',e=>{
+  if(!start)return
+  const dx=e.changedTouches[0].clientX-start.clientX
+  const dy=e.changedTouches[0].clientY-start.clientY
+  start=null
+  if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5){
+   swiped=true
+   showSlide(current+(dx<0?1:-1))
+   setTimeout(()=>{swiped=false},400)
+  }
+ },{passive:true})
+ deck.addEventListener('click',e=>{if(swiped&&e.detail){e.preventDefault();e.stopPropagation()}},true)
  for(const trigger of document.querySelectorAll('[data-open]')){
   const dialog=document.getElementById(trigger.dataset.open)
   const video=dialog.querySelector('video')
