@@ -105,3 +105,9 @@ header .cta,header .mark{white-space:nowrap}
  .slide:not([hidden]){animation:revealWork .23s ease-out}
  @keyframes revealWork{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
 }
+#plan-form,#plan-form label,#plan-form select,.planner>div{min-width:0;max-width:100%}
+#plan-form select{display:block;width:100%;font-size:16px}
+#plan-form #open-builder{margin-top:14px}
+.package-rate{display:block;font-size:18px;line-height:1.45;margin:12px 0 6px}
+.paper .package-rate{color:var(--blue)}
+.slide .view{gap:0}

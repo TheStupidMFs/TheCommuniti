@@ -6,7 +6,7 @@
 .sets,.qty>div{display:flex;gap:8px;flex-wrap:wrap}
 .sets{margin-bottom:26px}
 .sets button,.qty button{border-radius:28px;border:1px solid #ffffff8c;padding:9px 14px;font-size:14px;font-weight:bold}
-.sets button:hover,.qty button:is(:hover,[aria-pressed=true]),#apply{background:var(--gold);color:#101010;border-color:transparent}
+.sets button:hover,.qty button:is(:hover,[aria-pressed=true]){background:var(--gold);color:#101010;border-color:transparent}
 .shelf,#faq details{border-top:1px solid #ffffff68}
 .shelf:last-of-type{border-bottom:1px solid #ffffff68}
 #faq details{border-color:#10101055}
@@ -17,7 +17,7 @@ summary:after{content:'+'}details[open]>summary:after{content:'−'}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:18px}
 .choices>p,.pick:has(.qty:not([hidden])){grid-column:1/-1;margin:0 0 6px}
 .pick{background:#ffffff0e;border:1px solid #ffffff50;border-radius:14px}
-.pick:has(:checked){background:white;color:#111}
+.pick:has(input:checked){background:white;color:#111}
 .pick>label,.callpick,#goals label{display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:16px}
 .pick>label{padding:15px;height:100%}
 .pick:has(.qty:not([hidden]))>label{height:auto}
@@ -40,13 +40,45 @@ summary:after{content:'+'}details[open]>summary:after{content:'−'}
 #lines button+button{font-size:22px;padding:1px 9px}
 #estimate{margin:20px 0}
 #estimate output{font-weight:800;font-size:21px}
-#estimate #spend{appearance:none;background:linear-gradient(to right,#1255ed var(--pct),#e3e7f2 var(--pct));padding:0;height:9px;cursor:pointer;margin:18px 0 8px;accent-color:#1255ed}
-#spend::-webkit-slider-thumb{appearance:none;background:#1255ed;border:3px solid white;box-shadow:0 0 0 1px #1255ed;width:24px;height:24px;border-radius:50%}
 #cart #needby{background:#f3f4fa;min-width:0;display:block;padding:11px}
 #terms,.ends{color:#545664}
 #cart .cta{width:100%;font-size:16px}
 #goals label{padding:8px 0}
-#suggestion:not(:empty){margin:16px 0;color:var(--gold);font-weight:bold}
-#apply:hover{background:white}
 @media(max-width:900px){.shopgrid{grid-template-columns:100%;gap:28px}#cart{position:static}.sets button{font-size:13px;padding:9px 11px}#services h2{font-size:11vw}#services .pick>label{padding:12px;gap:9px;font-size:15px}}
 @media(max-width:550px){.choices{grid-template-columns:1fr}#services .sets{gap:6px}.pick span span{margin:1px 0 0}#services h2{margin-bottom:18px}}
+
+.shortcuts{display:flex;gap:12px 24px;flex-wrap:wrap;margin:20px 0}
+.shortcuts a,#brand-check a{text-decoration:underline;text-underline-offset:4px;font-weight:700}
+.rate{display:block;margin-top:9px;font-weight:800;line-height:1.4;font-size:14px;color:var(--gold)}
+.pick:has(input:checked) .rate{color:#1047ce}
+.qty .art{display:grid;gap:5px;min-width:0;width:100%}
+.qty select,#estimate input,#estimate select{font:inherit;border-radius:9px;border:1px solid #0002;background:#f3f4fa;color:#111;width:100%;min-width:0;padding:11px;color-scheme:light}
+#estimate label,.inquiry-target label{margin:12px 0 6px;font-size:14px}
+#totals,#plan-note span{white-space:pre-line;line-height:1.55}
+#totals{font-size:16px;color:#1047ce;font-weight:750}
+#difference,#inquiry-difference{font-size:14px;line-height:1.45;font-weight:700;margin-top:9px}
+#difference{color:#903c09}
+#inquiry-difference{color:var(--gold)}
+.inquiry-target,.shopgrid>*{min-width:0}
+#services .pick>label>span{min-width:0;overflow-wrap:anywhere}
+#services :focus-visible,#diagnostic :focus-visible,#contact :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+#lines>div{padding:6px}
+#cart #review{display:flex;justify-content:center}
+#cart :is(select,input),.qty select{font-size:16px}
+.shelf{scroll-margin-top:112px}
+@media(min-width:901px){#cart{max-height:calc(100dvh - 126px);overflow:auto}}
+@media(max-width:520px){.choices{grid-template-columns:1fr}.qty>div{gap:6px}.qty button{font-size:13px;padding:9px}}
+.laminate{display:flex;align-items:center;gap:10px;padding:6px 0;cursor:pointer}
+#services #cart :focus-visible,#diagnostic #brand-check :focus-visible,#services .pick:has(input:checked) :focus-visible{outline:3px solid #12234d;outline-offset:3px}
+#services :is(button,input,select),#contact :is(input,textarea,select),#diagnostic :is(input,button){scroll-margin-block:110px 18px}
+#services #cart:focus{outline:none}
+#cart #review:hover{color:#101010}
+#cart #lines button+button{min-height:40px;min-width:40px;text-align:center}
+.preset-price{display:block;font-weight:600;font-size:12px;margin-top:2px}
+.sets button{line-height:1.4}
+#plan-note span{overflow-wrap:anywhere;display:block}
+#cart #lines button:first-child{overflow-wrap:anywhere}
+#cart input,#cart select,#contact .form-grid>*,#contact :is(input,select,textarea),.qty,.qty select{max-width:100%;min-width:0}
+#contact .inquiry-target label{display:block}
+#contact .inquiry-target input,#contact .inquiry-target select{font-size:16px}
+#services .qty .laminate{font-size:14px}

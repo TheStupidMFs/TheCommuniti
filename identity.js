@@ -1,8 +1,4 @@
 const $=s=>document.querySelector(s)
-const query=new URLSearchParams(location.search)
-function track(event,detail=''){
- (window.dataLayer ||= []).push({event:'studio_'+event,detail})
-}
 const menu=$('#menu'),nav=$('#nav')
 function toggle(open){
  nav.classList.toggle('open',open)
@@ -12,46 +8,6 @@ function toggle(open){
 menu.onclick=()=>toggle(!nav.classList.contains('open'))
 document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}})
-const form=$('#plan-form')
-const labels=['Brand Foundation','Website Coordination','Brand Activation']
-const ideas=['A creative brief, mark and sample applications','A page plan and a route from first visit to booking','Launch artwork and digital or print adaptations']
-const money=v=>v.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})
-const ids=['0','1','2']
-function planFor(first,amount,extras){
- const selected=[first,...ids.filter(id=>id!==first&&extras.includes(id))]
- if(!ids.includes(first)||!Number.isInteger(amount)||amount<selected.length||amount>9999999)return
- const share=Math.max(1,Math.round(amount*.4/(selected.length-1||1)))
- return selected.map((id,i)=>({id,value:i?share:amount-share*(selected.length-1)}))
-}
-if(form){
- const extras=[...form.querySelectorAll('[name=extra]')]
- const f=form.elements
- if(ids.includes(query.get('plan')))f.first.value=query.get('plan')
- if(query.has('amount'))f.amount.value=query.get('amount')
- extras.forEach(el=>el.checked=query.getAll('extra').includes(el.value))
- function draw(){
-  for(const el of extras){
-   el.closest('label').hidden=el.value===f.first.value
-   if(el.value===f.first.value)el.checked=false
-  }
-  const amount=f.amount.valueAsNumber,output=$('#plan-output')
-  const parts=planFor(f.first.value,amount,extras.filter(el=>el.checked).map(el=>el.value))
-  if(!parts){output.textContent='Allow at least one whole dollar per selection, up to $9,999,999.';return}
-  output.innerHTML='<strong>'+money(amount)+'</strong><div class="allocation">'+parts.map(p=>'<i style="flex:'+p.value+';background:'+['#286fff','#ffd21c','#fa554b'][p.id]+'"></i>').join('')+'</div>'+parts.map(p=>'<div class="part"><b>'+labels[p.id]+'</b><b>'+money(p.value)+'</b></div><p>Discuss '+ideas[p.id].toLowerCase()+'.</p>').join('')+(parts.length>1?'<p>About 60% goes to your first priority. This split is a planning exercise, not a quote.</p>':'')
-  return parts
- }
- form.oninput=draw
- form.onreset=()=>requestAnimationFrame(draw)
- form.onsubmit=e=>{
-  e.preventDefault()
-  if(!draw())return
-  const params=new URLSearchParams(new FormData(form))
-  params.set('plan',f.first.value);params.delete('first')
-  track('plan_added')
-  location.assign('/?'+params+'#contact')
- }
- draw()
-}
 const hero=$('#heroFilm')
 if(hero){
  hero.ontimeupdate=()=>{if(hero.currentTime>=11)hero.currentTime=1.2}
@@ -137,62 +93,71 @@ if(hero){
    hero.pause();dialog.showModal();dialog.scrollTop=0
    updatePreviews()
    if(video){video.muted=true;play(video)}
-   track('work_open',dialog.id)
    dialog.onclose=()=>{if(video)video.pause();updatePreviews();if(resume)play(hero)}
   }
   dialog.querySelector('.close').onclick=()=>dialog.close()
  }
- const contact=$('.project-form'),f=contact.elements,service=f.service
- const plan=planFor(query.get('plan'),Number(query.get('amount')),query.getAll('extra'))
- 
- function pick(i,from){
-  if(!service.value||service.dataset.from===from){service.selectedIndex=i;service.dataset.from=from}
- }
- service.onchange=()=>delete service.dataset.from
- f.budget.onchange=()=>delete f.budget.dataset.from
- if(plan){
-  const n=Number(query.get('amount'))
-  $('#plan-note').hidden=false
-  $('#plan-note span').textContent=f.planning.value='Working budget · '+money(n)+'\n'+plan.map(p=>labels[p.id]+' — '+money(p.value)).join('\n')
-  $('#plan-note a').href='/packages/'+location.search+'#estimate'
-  pick(plan.length>1?10:[1,2,5][plan[0].id],'plan')
-  f.budget.selectedIndex=1+[1000,2500,5000,10000].filter(v=>n>=v).length
-  f.budget.dataset.from='plan'
-  history.replaceState(null,'','/#contact')
- }
- const requested=new Map([['brand',1],['clarity',9],['campaign',5],['site',2],['support',10]])
- const key=query.get('service')
- if(requested.has(key)){
-  pick(requested.get(key),'plan')
-  $('#plan-note').hidden=false;$('#plan-note a').hidden=true
-  $('#plan-note span').textContent=f.planning.value='Interested in '+({brand:'Brand Foundation',clarity:'Brand Clarity Session',campaign:'Brand Activation',site:'Website Coordination',support:'ongoing creative support'})[key]
- }
- $('#remove-plan').onclick=()=>{
-  f.planning.value='';$('#plan-note').hidden=true
-  for(const el of [service,f.budget])if(el.dataset.from==='plan'){el.selectedIndex=0;delete el.dataset.from}
-  history.replaceState(null,'','/#contact')
- }
- contact.addEventListener('submit',()=>track('inquiry_submit',service.value))
+ const contact=$('.project-form'),f=contact.elements
  const box=$('#brand-check')
-  const questions=[
-    ['Identity','If you hid the name, would customers recognize your brand?',['Probably not yet','In a few places','Yes, across our materials'],
-     'Make the brand easier to recognize','Put a product photo, your homepage and a recent post side by side. Hide the names. Pick one distinctive color, shape or type treatment to repeat across all three.','Brand Foundation'],
-    ['Positioning','Can customers explain why they chose you over another option?',['We haven’t asked','We hear different reasons','They name a specific advantage'],
-     'Find the reason people choose you','Ask three recent customers what nearly stopped them from buying and why they chose you. Try their most specific answer in your homepage headline.','Brand Clarity Session'],
-    ['Digital presence','When someone looks you up on a phone, how easy is it to act?',['They hit a dead end','They have to hunt for the next step','They can book, buy or inquire easily'],
-     'Shorten the path to an inquiry','Open your site on a phone and try to book or buy as a new visitor. Remove the first unnecessary step and make the main action visible on the opening screen.','Website Coordination'],
-    ['Customer experience','After someone reaches out, do they know what happens next?',['We leave it open','It depends on who responds','We explain timing and next steps'],
-     'Make the first reply useful','Write a short reply that confirms what you heard, explains the next step and gives a realistic time for a response. Test it with the next inquiry.','Brand Clarity Session'],
-    ['Consistency','How well do your website, social posts and customer materials match?',['They feel unrelated','Some pieces match','They share a clear look and voice'],
-     'Bring the pieces together','Choose the strongest example of your brand and turn it into a one-page reference for type, colors and tone. Use it to update one mismatched piece.','Brand Foundation']
-  ]
- const profiles=['The Hidden Gem','The Emerging Voice','The Offline Favorite','The Open Door','The Mixed Signals','The Recognizable Brand']
+ const questions=[
+ ['Clarity','Can a new customer tell what you offer in five seconds?',['It’s hard to tell','It takes a little reading','Yes, right away'],'Write one sentence naming your customer, what you offer and the result. Read it aloud in five seconds.'],
+ ['Positioning','Can customers explain why they chose you over a competitor?',['We don’t know yet','We hear mixed answers','They name a clear reason'],'Ask your last three customers why they chose you. Try their most specific reason in your headline.'],
+ ['Digital presence','On a phone, how easy is it to book, buy or contact you?',['There’s no clear way','It takes some searching','It’s easy'],'Try booking or buying on your phone. Put the main action where a customer can see it without scrolling.'],
+ ['Promotions','How often do customers notice your promotions in time to act?',['Rarely or we’re unsure','Sometimes','Regularly'],'Put the deadline beside the offer and schedule a reminder while customers still have time to respond.'],
+ ['Consistency','Would someone recognize your business across a sign, a social post and a printed flyer?',['They look unrelated','Some pieces match','They clearly belong together'],'Place your sign, latest post and flyer side by side. Repeat one color and type treatment across all three.']
+ ]
+ const profiles=['Make the offer clear','Give people a reason','Make it easier to act','Get the timing right','Connect the pieces','The Recognizable Brand']
+ // Each need names its most relevant answers first, breaking a tie in that order.
+ const paths={
+  'flyer flyers':{order:[4,0,3,1,2],label:'Browse print products',href:'#print-products',
+   advice:[
+    'Give the handout a headline that names the offer and who it’s for. Test it with a five-second glance.',
+    'Put one clear reason to choose you near the top of the handout, in a customer’s words.',
+    'Test the link on your handout from a phone before printing. Make the first screen lead straight to the offer.',
+    'Put the offer deadline beside the headline so readers know when to act.',
+    'Compare the handout with your sign and social posts. Use the same colors and lettering so customers recognize you.'
+   ],strong:'Choose a print run. Use print-ready artwork or request design help if you need it.'},
+  site:{order:[2,0,1,3,4],label:'Explore website services',href:'#packages',
+   advice:[
+    'Use the first line of your mobile homepage to name the offer and who it’s for.',
+    'Put a customer’s reason for choosing you beside the main button on your website.',
+    'Test your site on a phone. Put the main booking, buying or contact button where visitors can see it without scrolling.',
+    'Put the current offer and deadline beside the main button on your homepage.',
+    'Match the colors and lettering on your mobile homepage to your sign so visitors know they’re in the right place.'
+   ],strong:'Ask a new visitor to test your booking or contact page on a phone.'},
+  brand:{order:[4,0,1,2,3],advice:[
+    'Use the same short description of what you do on your sign, website and printed materials.',
+    'Ask three customers why they chose you. Repeat the most specific reason wherever you introduce the business.',
+    'Use the same words for your main action on your website and printed materials so customers know what to look for.',
+    'Show the same offer and deadline on your sign, social post and flyer.'
+   ],strong:'Keep a sample of your strongest work as a reference for your next design.'},
+  'video ads':{order:[3,1,0,2,4],advice:[
+    'Lead your next promotion with a single sentence naming the offer and who it’s for.',
+    'Build the headline of your next promotion around the reason a customer chose you.',
+    'Follow your promotion’s link on a phone and make sure the first screen lets you claim the offer.',
+    'Schedule one reminder while customers still have time to act, with the deadline beside the offer.',
+    'Use the same colors and lettering for the promotion on your sign, social post and flyer.'
+   ],strong:'Save the timing and wording of your most effective promotion for next time.'}
+ }
+ function recommend(selected,score){
+  const specific=Object.keys(paths).filter(key=>selected.some(g=>g.dataset.suggest===key))
+  const choices=(specific.length?specific.map(key=>paths[key]):[{order:[0,1,2,3,4]}])
+  const ranked=choices.flatMap(path=>path.order.map((i,priority)=>({path,i,priority})))
+  // Prioritize the two or three directly relevant answers for each stated need.
+  // If those are all strong, address a remaining weak answer in the same context.
+  const direct=ranked.filter(({path,priority,i})=>answers[i]<2&&(!path.advice||priority<(path===paths['flyer flyers']?3:2)))
+  const best=(direct.length?direct:ranked).sort((a,b)=>answers[a.i]-answers[b.i]||a.priority-b.priority)[0]
+  const path=best.path,i=score===100?5:best.i
+  const advice=i===5?(path.strong||'Keep what works and check again after your next promotion.'):(path.advice?.[i]||questions[i][3])
+  return {i,advice,offer:path.label||'Browse services',href:path.href||'#services'}
+ }
+ const goals=[...document.querySelectorAll('[data-suggest]')]
+ $('#goals').onchange=()=>{detach();if(step===5)render(false)}
  const answers=[]
  let step=0
  const note=$('#brand-note')
  function detach(){
-  f.diagnostic.value='';note.hidden=true
-  if(service.dataset.from==='check'){service.selectedIndex=0;delete service.dataset.from}
+  f.diagnostic.value='';note.querySelector('span').textContent='';note.hidden=true
  }
  note.querySelector('button').onclick=detach
  function download(text,name,type){
@@ -201,21 +166,23 @@ if(hero){
  function render(focus=true){
   if(step<5){
    const [label,title,choices]=questions[step]
-   box.innerHTML='<div class="steptext">'+label+'<span>0'+(step+1)+' / 05</span></div><progress max="5" value="'+(step+1)+'"></progress><h3 tabindex="-1">'+title+'</h3>'+
+   box.innerHTML='<div class="steptext">'+label+'<span>0'+(step+1)+' / 05</span></div><progress aria-label="Brand check progress" aria-valuetext="Question '+(step+1)+' of 5" max="5" value="'+(step+1)+'"></progress><h3 tabindex="-1">'+title+'</h3>'+
    choices.map((a,i)=>'<button class="answer" aria-pressed="'+(answers[step]===i)+'">'+('ABC'[i])+' &nbsp; '+a+'</button>').join('')+
    (step?'<button data-back><svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg> Back</button>':'')
-   box.querySelectorAll('.answer').forEach((el,i)=>el.onclick=()=>{if(!step)track('check_start');if(answers[step]!==i)detach();answers[step++]=i;render()})
+   box.querySelectorAll('.answer').forEach((el,i)=>el.onclick=()=>{if(answers[step]!==i)detach();answers[step++]=i;render()})
   }else{
-   const rank=[1,2,3,0,4].sort((a,b)=>answers[a]-answers[b])
-   const i=answers[rank[0]]===2?5:rank[0]
-   const offer=i===5?'Brand Activation':questions[i][5]
-   const steps=i===5?['Choose a single offer that customers already ask about.','Make one post with one clear next step.','Compare qualified inquiries with the previous week.']:rank.slice(0,3).map(j=>questions[j][4])
+   const selected=goals.filter(g=>g.checked)
    const score=answers.reduce((a,b)=>a+b)*10
-   const summary=profiles[i]+' · '+score+'/100 · '+offer
-   const report=['The Communiti — '+new Date().toLocaleDateString(),summary,...questions.map(([label,,options],j)=>label+' — '+options[answers[j]]),'This week',...steps,'Self-assessment only. Each answer contributes 0, 10 or 20 points.','https://thecommuniti.com/#diagnostic'].join('\n\n')
+   const {i,advice,offer,href}=recommend(selected,score)
+   const summary=profiles[i]+' · '+score+'/100 · '+advice+(selected.length?' · '+selected.map(g=>g.parentNode.textContent.trim()).join(', '):'')
+   const report=['The Communiti — '+new Date().toLocaleDateString(),summary,...questions.map(([label,,options],j)=>label+' — '+options[answers[j]]),'Self-assessment only. Each answer contributes 0, 10 or 20 points.','https://thecommuniti.com/#diagnostic'].join('\n\n')
    let prior=''
    try{prior=localStorage.getItem('studioCheck')||''}catch{}
-   box.innerHTML='<small>Your profile · '+score+'/100</small><h3 tabindex="-1">'+profiles[i]+'</h3><p>Self-assessment only. Each answer adds 0, 10 or 20 points.</p><p id="prior"></p><b>Three things to try this week</b><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p>Suggested service · '+offer+'</p><button class="cta" id="include">Add result &amp; service to cart <svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3m-8 8 8-8 8 8"/></svg></button><div class="actions"><button id="print">Print / PDF</button><button id="save">Save text <svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></button><button id="compare">Remember on device</button><button id="remind">30-day reminder <svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></button><button id="share">Share profile <svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></button></div><button data-back><svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg> Back</button><button data-reset>Start over</button>'
+   box.innerHTML='<small>Your profile · '+score+'/100</small><h3 tabindex="-1">'+profiles[i]+'</h3><p>Self-assessment only. Each answer adds 0, 10 or 20 points.</p><p id="prior"></p><b>One next step</b><p>'+advice+'</p>'+(score===100?'<p>You can finish here. No purchase or inquiry is required.</p>':'')+'<p><a href="'+href+'">'+offer+'</a></p><button class="cta" id="include">Include result in inquiry</button><div class="actions"><button id="print">Print / PDF</button><button id="save">Save text</button><button id="compare">Remember on device</button><button id="remind">30-day reminder</button><button id="share">Share profile</button></div><button data-back><svg aria-hidden="true" width="1em" height="1em" style="vertical-align:-.13em;flex:none;pointer-events:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg> Back</button><button data-reset>Start over</button>'
+   box.querySelector('a').onclick=()=>{
+    const section=$(href)
+    if(section?.matches('details'))section.open=true
+   }
    if(prior)$('#prior').textContent='Previous check · '+prior
    $('#compare').onclick=e=>{try{localStorage.setItem('studioCheck',new Date().toLocaleDateString()+' · '+summary);e.target.textContent='Saved on this device'}catch{e.target.textContent='Use Save report instead'}}
    $('#print').onclick=()=>window.print()
@@ -230,14 +197,13 @@ if(hero){
     download(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//The Communiti//Brand Check//EN','BEGIN:VEVENT','UID:'+date+'@thecommuniti.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z','DTSTART;VALUE=DATE:'+date,'SUMMARY:Retake your brand check','URL:https://thecommuniti.com/#diagnostic','END:VEVENT','END:VCALENDAR',''].join('\r\n'),'Brand-check.ics','text/calendar')
    }
    $('#include').onclick=()=>{
-    pick([1,9,2,9,1,5][i],'check')
     note.hidden=false;note.querySelector('span').textContent=f.diagnostic.value='Brand diagnostic · '+summary
-    window.addStudioItems?.([['brand','clarity','site','clarity','brand','campaign'][i]]);location.hash='cart'
+    location.hash='contact'
+    f.namedItem('name')?.focus()
    }
    $('[data-reset]').onclick=()=>{step=0;answers.length=0;detach();render()}
-   track('check_complete',offer)
   }
-  if($('[data-back]'))$('[data-back]').onclick=()=>{step--;render()}
+  if($('[data-back]'))$('[data-back]').onclick=()=>{detach();step--;render()}
   if(focus){box.querySelector('h3').focus({preventScroll:true});box.scrollIntoView({block:'start'})}
  }
  render(false)
