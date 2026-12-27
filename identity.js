@@ -100,11 +100,11 @@ if(hero){
  const contact=$('.project-form'),f=contact.elements
  const box=$('#brand-check')
  const questions=[
- ['Clarity','Can a new customer tell what you offer in five seconds?',['It’s hard to tell','It takes a little reading','Yes, right away'],'Write one sentence naming your customer, what you offer and the result. Read it aloud in five seconds.'],
- ['Positioning','Can customers explain why they chose you over a competitor?',['We don’t know yet','We hear mixed answers','They name a clear reason'],'Ask your last three customers why they chose you. Try their most specific reason in your headline.'],
- ['Digital presence','On a phone, how easy is it to book, buy or contact you?',['There’s no clear way','It takes some searching','It’s easy'],'Try booking or buying on your phone. Put the main action where a customer can see it without scrolling.'],
- ['Promotions','How often do customers notice your promotions in time to act?',['Rarely or we’re unsure','Sometimes','Regularly'],'Put the deadline beside the offer and schedule a reminder while customers still have time to respond.'],
- ['Consistency','Would someone recognize your business across a sign, a social post and a printed flyer?',['They look unrelated','Some pieces match','They clearly belong together'],'Place your sign, latest post and flyer side by side. Repeat one color and type treatment across all three.']
+ ['Clarity','Can someone tell what you do in five seconds?',['It’s hard to tell','It takes a little reading','Yes, right away'],'Describe what you do and who it’s for in one sentence. Read it aloud in five seconds.'],
+ ['Positioning','Can people say why they follow you or choose your work?',['We don’t know yet','We hear mixed answers','They name a clear reason'],'Ask three people what made them pay attention to your work. Try their most specific reason in your headline.'],
+ ['Digital presence','On a phone, how easy is it to follow, book or contact you?',['There’s no clear way','It takes some searching','It’s easy'],'Try following or booking from your phone. Make the first step visible without scrolling.'],
+ ['Promotions','How often do people notice your announcements in time to act?',['Rarely or we’re unsure','Sometimes','Regularly'],'Put the deadline beside the offer and schedule a reminder while customers still have time to respond.'],
+ ['Consistency','Would people recognize you across a post, a video and your website?',['They look unrelated','Some pieces match','They clearly belong together'],'Compare your profile, latest post and homepage. Repeat one color and type treatment across all three.']
  ]
  const profiles=['Make the offer clear','Give people a reason','Make it easier to act','Get the timing right','Connect the pieces','The Recognizable Brand']
  // Each need names its most relevant answers first, breaking a tie in that order.
@@ -127,7 +127,7 @@ if(hero){
    ],strong:'Ask a new visitor to test your booking or contact page on a phone.'},
   brand:{order:[4,0,1,2,3],advice:[
     'Use the same short description of what you do on your sign, website and printed materials.',
-    'Ask three customers why they chose you. Repeat the most specific reason wherever you introduce the business.',
+    'Ask three people what they remember about your work. Use the most specific answer in your introduction.',
     'Use the same words for your main action on your website and printed materials so customers know what to look for.',
     'Show the same offer and deadline on your sign, social post and flyer.'
    ],strong:'Keep a sample of your strongest work as a reference for your next design.'},

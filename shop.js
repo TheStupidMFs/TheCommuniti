@@ -31,7 +31,7 @@ const legacy=['brand','site','campaign']
 const params=new URLSearchParams(location.search)
 function rate(id,price=fees[id]){
  if(price==null)return 'Custom quote'+(id==='support'?' · Monthly scope':'')
- return (starts.has(id)?'Starting at ':'')+money(price)+(id==='momentum'?' per month · Initial 90 days':'')
+ return (starts.has(id)?'Starting at ':'')+money(price)+(id==='momentum'?' per month · Initial 3 months':'')
 }
 const chooser=el('#plan-form')
 if(chooser){
@@ -162,7 +162,7 @@ function draw(){
  const totals=[]
  const hasItems=rows=>sum(rows)>0||rows.length&&!pending(rows)&&rows.some(r=>r.price===0)
  if(hasItems(once))totals.push('One-time subtotal'+(pending(once)?' (partial)':'')+' · '+(once.some(r=>r.from)?'From ':'')+money(sum(once)))
- if(hasItems(monthly))totals.push('Monthly'+(pending(monthly)?' (partial)':'')+' · '+money(sum(monthly))+' per month · Initial 90 days')
+ if(hasItems(monthly))totals.push('Monthly'+(pending(monthly)?' (partial)':'')+' · '+money(sum(monthly))+' per month · Initial 3 months')
  if(pending(picked))totals.push(totals.length?'Items marked for a quote are excluded from totals.':'We’ll quote your selections together.')
  el('#totals').textContent=totals.join('\n')
  const comparison=period.value==='month'?monthly:once
@@ -179,7 +179,7 @@ function draw(){
  note.querySelector('span').textContent=f.planning.value=cart.concat(totals).join('\n')
  el('#clear').hidden=!(cart.length||target.value||date.value)
  const first=picked[0]?.id
- const index=visit&&!first?9:picked.length&&picked.every(r=>items.get(r.id).qty)?12:picked.length>1?10:({logo:1,flyer:8,video:6,ads:5,photo:6,packaging:7,merch:7,social:4,brand:1,clarity:9,reset:1,launch:1,site:2,campaign:5,kit:5,call:9,momentum:10,support:10})[first]||(first?10:0)
+ const index=visit&&!first?9:picked.length&&picked.every(r=>items.get(r.id).qty)?12:picked.length>1?10:({logo:1,flyer:8,video:6,commercial:6,ads:5,photo:6,packaging:7,merch:7,social:4,brand:1,clarity:9,reset:1,launch:1,site:2,campaign:5,kit:5,call:9,momentum:10,support:10})[first]||(first?10:0)
  if(!f.service.value||f.service.dataset.auto){f.service.selectedIndex=index;f.service.dataset.auto='1'}
  if(onlyCall&&!f.message.value){f.message.value='I’d like to request a free discovery call.';f.message.dataset.auto='1'}
  if(!onlyCall&&f.message.dataset.auto){f.message.value='';delete f.message.dataset.auto}

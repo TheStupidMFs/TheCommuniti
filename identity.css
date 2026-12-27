@@ -111,3 +111,13 @@ header .cta,header .mark{white-space:nowrap}
 .package-rate{display:block;font-size:18px;line-height:1.45;margin:12px 0 6px}
 .paper .package-rate{color:var(--blue)}
 .slide .view{gap:0}
+
+.hero h1{margin-bottom:24px}.hero .belief{font-size:clamp(17px,1.45vw,23px);max-width:52ch;line-height:1.45;color:white;margin:0;text-wrap:pretty}.hero .intro{min-width:0}.hero:after{background:linear-gradient(90deg,#000b,transparent 98%),linear-gradient(0deg,#000b,transparent 90%)}
+.icy-jump{display:inline-block;margin:0 0 24px;text-decoration:underline;text-underline-offset:.3em;font-weight:650}
+#icyeuro{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:7vw;background:#111114;color:#fff}
+#icyeuro figure{margin:0;background:radial-gradient(ellipse at bottom,#274db8,#111114 85%);overflow:hidden;border-radius:22px}
+#icyeuro img{display:block;width:100%;height:auto}
+#icyeuro h2{font-size:clamp(54px,8vw,144px);margin:24px 0}
+#icyeuro p{color:#e2e2e5;font-size:clamp(17px,1.3vw,22px);line-height:1.55}
+.icy-links{display:flex;gap:22px;align-items:center;flex-wrap:wrap;font-weight:700;margin-top:28px}.icy-links a{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:800px){#icyeuro{grid-template-columns:1fr;gap:32px}#icyeuro figure{width:min(100%,410px);margin:auto}.hero h1{font-size:13vw}.hero .belief{max-width:37ch}.hero .actions{margin-top:22px}.icy-links{gap:17px;font-size:15px}}
