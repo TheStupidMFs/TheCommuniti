@@ -57,6 +57,10 @@ if(hero){
   $('#position').textContent=String(current+1).padStart(2,'0')+' / '+slides.length
   for(const b of groups)b.setAttribute('aria-pressed',String(b.dataset.group===active.dataset.category))
  }
+ function openIcy(){showSlide(slides.findIndex(s=>s.dataset.category==='4'))}
+ if(location.hash==='#icyeuro')openIcy()
+ window.addEventListener('hashchange',()=>{if(location.hash==='#icyeuro')openIcy()})
+ document.querySelectorAll('a[href="#icyeuro"]').forEach(a=>a.addEventListener('click',openIcy))
  $('#previous').onclick=()=>showSlide(current-1)
  $('#next').onclick=()=>showSlide(current+1)
  for(const b of groups)b.onclick=()=>showSlide(slides.findIndex(s=>s.dataset.category===b.dataset.group))
